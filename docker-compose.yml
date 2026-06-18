@@ -1,0 +1,14 @@
+# Runs the API service. The API talks to the host's Docker to launch sandbox
+# containers per execution, so we mount the Docker socket.
+#
+# NOTE: mounting docker.sock gives this service control of Docker. That's fine
+# here because THIS service is trusted code we wrote. The UNTRUSTED user code
+# runs in the locked-down sandbox containers, which never see the socket.
+services:
+  api:
+    build: ./app
+    ports:
+      - "8000:8000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
